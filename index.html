@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d0d0d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="My Plan" />
+    <link rel="manifest" href="manifest.json" />
+    <title>30-Day Plan</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-inner">
+        <h1>🎯 30-Day Plan</h1>
+        <div class="topbar-date" id="top-date"></div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="hero">
+        <div class="hero-top">
+          <div class="hero-pct"><span id="pct-num">0</span><span>%</span></div>
+          <div class="hero-label" id="hero-label">
+            0 of 0 tasks<br />completed
+          </div>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="main-bar" style="width: 0%"></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-num" id="s-done" style="color: var(--green)">
+              0
+            </div>
+            <div class="stat-lbl">Done</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="s-left" style="color: var(--amber)">
+              0
+            </div>
+            <div class="stat-lbl">Left</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="s-total" style="color: var(--muted)">
+              0
+            </div>
+            <div class="stat-lbl">Total</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-strip">
+        <div class="day-icon">📅</div>
+        <div class="day-text">
+          <strong id="day-num">Day 1 of 30</strong>
+          <span id="day-sub">Apr 2 → May 2, 2026</span>
+        </div>
+        <div class="day-badge" id="day-badge">Just started</div>
+      </div>
+
+      <!-- ── HEALTH ── -->
+      <div class="section">
+        <div class="sec-header" onclick="toggleSec('health')">
+          <div class="sec-dot" style="background: rgba(74, 222, 128, 0.12)">
+            🏃
+          </div>
+          <div class="sec-info">
+            <div class="sec-name">Health &amp; Fitness</div>
+            <div class="sec-sub">9–10 PM walk &amp; exercises</div>
+            <div class="sec-mini-bar">
+              <div
+                class="sec-mini-fill"
+                id="mini-health"
+                style="width: 0%; background: var(--green)"
+              ></div>
+            </div>
+          </div>
+          <div class="sec-right">
+            <span class="sec-prog" id="prog-health">0/0</span>
+            <span class="chevron" id="chev-health">▶</span>
+          </div>
+        </div>
+        <div class="sec-body" id="body-health">
+          <div class="note">
+            Goal: lose 5–8 kg. Walk + home exercises at 9–10 PM every night —
+            after that, study/write/code. Evening movement burns calories while
+            you sleep and kills study stress. 🌙
+          </div>
+
+          <div class="week-head">Week 1 — build the habit</div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">Walk 30–45 min at 9 PM sharp</div>
+              <span class="tag tag-night">9–10 PM</span>
+              <span class="tag tag-daily">daily</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Pick 3 home exercises (squats, planks, jumping jacks) — do them
+                after walk
+              </div>
+              <span class="tag tag-night">9–10 PM</span>
+              <span class="tag tag-daily">daily</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Note your starting weight (just a baseline, no pressure)
+              </div>
+              <span class="tag tag-once">once</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Cut one junk habit this week (sugary drinks or late-night
+                snacks)
+              </div>
+              <span class="tag tag-once">this week</span>
+            </div>
+          </div>
+
+          <div class="week-head">Week 2 — level up</div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Increase walk to 45 min OR add short yoga/stretch after
+                exercises
+              </div>
+              <span class="tag tag-night">9–10 PM</span>
+              <span class="tag tag-daily">daily</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Add a 10-min YouTube home workout 3 nights/week within the 9–10
+                PM slot
+              </div>
+              <span class="tag tag-once">3×/week</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Check weight at end of week 2 — celebrate any drop
+              </div>
+              <span class="tag tag-once">day 14</span>
+            </div>
+          </div>
+
+          <div class="week-head">Weeks 3 &amp; 4 — exam period, don't stop</div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Even on exam nights: minimum 20-min walk at 9 PM — no skipping
+              </div>
+              <span class="tag tag-night">9 PM</span>
+              <span class="tag tag-exam">exam weeks</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Add protein to meals — eggs, dal, paneer (keeps you full + helps
+                study focus)
+              </div>
+              <span class="tag tag-once">this week</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Final weigh-in on day 30 — compare &amp; plan next month
+              </div>
+              <span class="tag tag-once">day 30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CAREER ── -->
+      <div class="section">
+        <div class="sec-header" onclick="toggleSec('career')">
+          <div class="sec-dot" style="background: rgba(96, 165, 250, 0.12)">
+            💻
+          </div>
+          <div class="sec-info">
+            <div class="sec-name">Career &amp; Skills</div>
+            <div class="sec-sub">JS → React (after 10 PM)</div>
+            <div class="sec-mini-bar">
+              <div
+                class="sec-mini-fill"
+                id="mini-career"
+                style="width: 0%; background: var(--blue)"
+              ></div>
+            </div>
+          </div>
+          <div class="sec-right">
+            <span class="sec-prog" id="prog-career">0/0</span>
+            <span class="chevron" id="chev-career">▶</span>
+          </div>
+        </div>
+        <div class="sec-body" id="body-career">
+          <div class="note">
+            Stop restarting JS from scratch. You only need: arrays, objects,
+            functions, callbacks, promises, fetch — then jump to React. Coding
+            happens after 10 PM in your schedule. Front-load weeks 1–2 before
+            exams hit.
+          </div>
+
+          <div class="week-head">
+            Week 1 — JS fast lane (no more restarting)
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Study only these JS topics: arrays, objects, functions,
+                callbacks, promises, fetch
+              </div>
+              <span class="tag tag-once">this week only</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Code 30–45 min/night using javascript.info or freeCodeCamp
+              </div>
+              <span class="tag tag-daily">nightly</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Build ONE tiny project in vanilla JS — to-do list or quiz — and
+                ship it
+              </div>
+              <span class="tag tag-once">by day 7</span>
+            </div>
+          </div>
+
+          <div class="week-head">Week 2 — enter React</div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Start react.dev official docs — components, props, useState only
+              </div>
+              <span class="tag tag-once">this week</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Build a simple React app (counter, weather card, or FoodIsta
+                prototype)
+              </div>
+              <span class="tag tag-once">by day 14</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Push your first React component to GitHub — public, even if
+                messy
+              </div>
+              <span class="tag tag-once">by day 14</span>
+            </div>
+          </div>
+
+          <div class="week-head">Weeks 3 &amp; 4 — exam mode</div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Exams first — only 15 min of code/reading per night to keep
+                momentum
+              </div>
+              <span class="tag tag-exam">exam weeks</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                After exams: write your "what's next" roadmap (React, Python, or
+                FoodIsta?)
+              </div>
+              <span class="tag tag-once">post-exam</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SIDE PROJECT ── -->
+      <div class="section">
+        <div class="sec-header" onclick="toggleSec('side')">
+          <div class="sec-dot" style="background: rgba(251, 191, 36, 0.12)">
+            ✍️
+          </div>
+          <div class="sec-info">
+            <div class="sec-name">Side Project</div>
+            <div class="sec-sub">Novel writing + FoodIsta planning</div>
+            <div class="sec-mini-bar">
+              <div
+                class="sec-mini-fill"
+                id="mini-side"
+                style="width: 0%; background: var(--amber)"
+              ></div>
+            </div>
+          </div>
+          <div class="sec-right">
+            <span class="sec-prog" id="prog-side">0/0</span>
+            <span class="chevron" id="chev-side">▶</span>
+          </div>
+        </div>
+        <div class="sec-body" id="body-side">
+          <div class="note">
+            Two tracks: your horror/crime/thriller novel (fear of sharing stops
+            now), and FoodIsta (needs a clear definition before code). Both need
+            small brave steps, not perfection.
+          </div>
+
+          <div class="week-head">Week 1 — face the fear (novel)</div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Share chapter 1 with ONE trusted person — friend or family, not
+                a stranger
+              </div>
+              <span class="tag tag-once">this week</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Ask them only: "What did you feel while reading it?" — not
+                grammar, not quality
+              </div>
+              <span class="tag tag-once">this week</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Write 200–300 words of your novel every night (no editing — just
+                forward)
+              </div>
+              <span class="tag tag-daily">nightly</span>
+            </div>
+          </div>
+
+          <div class="week-head">Week 2 — define FoodIsta</div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Write a 1-page doc: what is FoodIsta, who is it for, what's the
+                core feature
+              </div>
+              <span class="tag tag-once">by day 10</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Sketch 2–3 rough screens on paper or Excalidraw — no code yet
+              </div>
+              <span class="tag tag-once">by day 14</span>
+            </div>
+          </div>
+
+          <div class="week-head">
+            Weeks 3 &amp; 4 — keep it alive during exams
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Write 100 words minimum each night — even on exam days, no
+                excuses
+              </div>
+              <span class="tag tag-daily">nightly</span>
+              <span class="tag tag-exam">exam too</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Post a teaser line anonymously on r/worldbuilding or r/writing
+              </div>
+              <span class="tag tag-once">weeks 3–4</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="check-box">
+              <span class="check-mark">✓</span>
+            </div>
+            <div class="task-content">
+              <div class="task-text">
+                Day 30 decision: will you start building FoodIsta next month?
+              </div>
+              <span class="tag tag-once">day 30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="install-banner" onclick="installApp()">⬇ Install App</div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const START = new Date("2026-04-02");
+      const STORE_KEY = "goalplan_tasks";
+
+      let deferredPrompt = null;
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById("install-banner").style.display = "block";
+      });
+
+      function installApp() {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          deferredPrompt = null;
+          document.getElementById("install-banner").style.display = "none";
+        });
+      }
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+        } catch {
+          return {};
+        }
+      }
+      function saveState(s) {
+        localStorage.setItem(STORE_KEY, JSON.stringify(s));
+      }
+
+      function getTaskId(taskEl) {
+        const tasks = Array.from(document.querySelectorAll(".task"));
+        return "task_" + tasks.indexOf(taskEl);
+      }
+
+      function toggleTask(el) {
+        const box = el.querySelector(".check-box");
+        const txt = el.querySelector(".task-text");
+        const checked = box.classList.toggle("checked");
+        txt.classList.toggle("done", checked);
+        const state = loadState();
+        state[getTaskId(el)] = checked;
+        saveState(state);
+        update();
+        if (checked) showToast("Task done! 🎉");
+      }
+
+      function restoreState() {
+        const state = loadState();
+        document.querySelectorAll(".task").forEach((el, i) => {
+          if (state["task_" + i]) {
+            el.querySelector(".check-box").classList.add("checked");
+            el.querySelector(".task-text").classList.add("done");
+          }
+        });
+      }
+
+      function update() {
+        const all = document.querySelectorAll(".task");
+        const total = all.length;
+        let done = 0;
+        all.forEach((t) => {
+          if (t.querySelector(".check-box.checked")) done++;
+        });
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById("pct-num").textContent = pct;
+        document.getElementById("main-bar").style.width = pct + "%";
+        document.getElementById("hero-label").textContent =
+          done + " of " + total + " tasks\ncompleted";
+        document.getElementById("s-done").textContent = done;
+        document.getElementById("s-left").textContent = total - done;
+        document.getElementById("s-total").textContent = total;
+
+        ["health", "career", "side"].forEach((id) => {
+          const body = document.getElementById("body-" + id);
+          const tasks = body.querySelectorAll(".task");
+          let sd = 0;
+          tasks.forEach((t) => {
+            if (t.querySelector(".check-box.checked")) sd++;
+          });
+          document.getElementById("prog-" + id).textContent =
+            sd + "/" + tasks.length;
+          const w = tasks.length ? Math.round((sd / tasks.length) * 100) : 0;
+          document.getElementById("mini-" + id).style.width = w + "%";
+        });
+      }
+
+      function toggleSec(id) {
+        const body = document.getElementById("body-" + id);
+        const chev = document.getElementById("chev-" + id);
+        const isOpen = body.classList.contains("open");
+        ["health", "career", "side"].forEach((s) => {
+          document.getElementById("body-" + s).classList.remove("open");
+          document.getElementById("chev-" + s).classList.remove("open");
+        });
+        if (!isOpen) {
+          body.classList.add("open");
+          chev.classList.add("open");
+        }
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2000);
+      }
+
+      function updateDayCounter() {
+        const now = new Date();
+        const day = Math.min(
+          30,
+          Math.max(1, Math.floor((now - START) / 86400000) + 1),
+        );
+        document.getElementById("day-num").textContent =
+          "Day " + day + " of 30";
+        const pct = Math.round((day / 30) * 100);
+        const badge = document.getElementById("day-badge");
+        if (pct < 30) badge.textContent = "Just started";
+        else if (pct < 60) badge.textContent = "Going strong";
+        else if (pct < 90) badge.textContent = "Almost there";
+        else badge.textContent = "Final stretch!";
+      }
+
+      function updateDate() {
+        const d = new Date();
+        document.getElementById("top-date").textContent = d.toLocaleDateString(
+          "en-IN",
+          {
+            day: "numeric",
+            month: "short",
+          },
+        );
+      }
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      restoreState();
+      update();
+      updateDayCounter();
+      updateDate();
+      toggleSec("health");
+    </script>
+  </body>
+</html>
